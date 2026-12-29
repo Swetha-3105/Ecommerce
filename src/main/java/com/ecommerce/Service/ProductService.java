@@ -1,5 +1,6 @@
 package com.ecommerce.Service;
 
+import com.ecommerce.DTO.ProductResponseDTO;
 import com.ecommerce.Entity.ProductEntity;
 import com.ecommerce.Exception.ProductNotFound;
 import com.ecommerce.Repository.ProductRepository;
@@ -16,8 +17,9 @@ public class ProductService {
         this.productRepository=productRepository;
     }
 
-    public List<ProductEntity> getProduct(){
-        return productRepository.findAll();
+    public List<ProductResponseDTO> getProduct(){
+        List<ProductEntity> product= productRepository.findAll();
+        return product.stream().map(this::convertToDTO).toList();
     }
 
     public Optional<ProductEntity> getById(int id){
@@ -41,5 +43,16 @@ public class ProductService {
                 .orElseThrow(()-> new ProductNotFound("Product Not Found"));
         productRepository.deleteById(id);
         return "Product Deleted: "+existingPro.getName();
+    }
+
+    public ProductResponseDTO convertToDTO(ProductEntity product) {
+
+        ProductResponseDTO dto = new ProductResponseDTO();
+
+        dto.setId(product.getId());
+        dto.setName(product.getName());
+        dto.setPrice(product.getPrice());
+
+        return dto;
     }
 }

@@ -1,5 +1,6 @@
 package com.ecommerce.Contoller;
 
+import com.ecommerce.DTO.ProductResponseDTO;
 import com.ecommerce.Entity.ProductEntity;
 import com.ecommerce.Repository.ProductRepository;
 import com.ecommerce.Service.ProductService;
@@ -20,7 +21,7 @@ public class ProductController {
         this.productRepository = productRepository;
     }
     @GetMapping("/api/product")
-    public List<ProductEntity> getProducts(){
+    public List<ProductResponseDTO> getProducts(){
         return productservice.getProduct();
     }
 
