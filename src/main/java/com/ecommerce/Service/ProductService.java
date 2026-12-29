@@ -1,6 +1,7 @@
 package com.ecommerce.Service;
 
 import com.ecommerce.Entity.ProductEntity;
+import com.ecommerce.Exception.ProductNotFound;
 import com.ecommerce.Repository.ProductRepository;
 import org.springframework.expression.ExpressionException;
 import org.springframework.stereotype.Service;
@@ -37,7 +38,7 @@ public class ProductService {
 
     public String deleteProduct(Integer id){
         ProductEntity existingPro = productRepository.findById(id)
-                .orElseThrow(()-> new RuntimeException("Product Not Found"));
+                .orElseThrow(()-> new ProductNotFound("Product Not Found"));
         productRepository.deleteById(id);
         return "Product Deleted: "+existingPro.getName();
     }
