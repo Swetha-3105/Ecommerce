@@ -4,6 +4,7 @@ import com.ecommerce.DTO.ProductResponseDTO;
 import com.ecommerce.Entity.ProductEntity;
 import com.ecommerce.Exception.ProductNotFound;
 import com.ecommerce.Repository.ProductRepository;
+import jakarta.transaction.Transactional;
 import org.springframework.expression.ExpressionException;
 import org.springframework.stereotype.Service;
 
@@ -30,6 +31,7 @@ public class ProductService {
         return productRepository.save(product);
     }
 
+    @Transactional
     public ProductEntity updateProduct(Integer id, ProductEntity updatedPro){
         ProductEntity existingPro = productRepository.findById(id)
                 .orElseThrow(()-> new RuntimeException("Product Not Found"));
