@@ -4,6 +4,7 @@ import com.ecommerce.DTO.ProductResponseDTO;
 import com.ecommerce.Entity.ProductEntity;
 import com.ecommerce.Repository.ProductRepository;
 import com.ecommerce.Service.ProductService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -31,7 +32,7 @@ public class ProductController {
     }
 
     @PostMapping("/api/product")
-    public ProductEntity postProduct(@RequestBody ProductEntity product){
+    public ProductEntity postProduct(@Valid @RequestBody ProductEntity product){
         return productservice.addProduct(product);
     }
 
